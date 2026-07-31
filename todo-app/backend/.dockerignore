@@ -1,5 +1,5 @@
-__pycache__/
-*.pyc
-*.db
-.pytest_cache/
-.venv/
+node_modules
+npm-debug.log
+.env
+coverage
+*.log

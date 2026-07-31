@@ -1,18 +1,14 @@
 services:
   db:
-    image: postgres:16-alpine
+    image: mongo:7
     container_name: todo-db
     restart: unless-stopped
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: todos
     ports:
-      - "5432:5432"
+      - "27017:27017"
     volumes:
-      - postgres-data:/var/lib/postgresql/data
+      - mongo-data:/data/db
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -23,7 +19,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=postgresql+psycopg2://postgres:postgres@db:5432/todos
+      - MONGODB_URI=mongodb://db:27017/todos
     depends_on:
       db:
         condition: service_healthy
@@ -37,4 +33,4 @@ services:
       - backend
 
 volumes:
-  postgres-data:
+  mongo-data:

@@ -1,0 +1,26 @@
+name: NodeJS Security Audit
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  schedule:
+    - cron: '28 18 * * 0'
+
+jobs:
+  npm-audit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        workdir: [ todo-app/backend, todo-app/frontend ]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: npm audit
+        working-directory: ${{ matrix.workdir }}
+        run: npm audit --audit-level=high

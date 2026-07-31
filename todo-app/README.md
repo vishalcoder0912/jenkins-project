@@ -1,8 +1,8 @@
-# Todo App — FastAPI + React
+# Todo App — MERN Stack
 
 Full stack task/todo manager.
 
-- **Backend**: FastAPI + SQLAlchemy + PostgreSQL (via `DATABASE_URL`)
+- **Backend**: Node.js + Express + Mongoose + MongoDB (via `MONGODB_URI`)
 - **Frontend**: React 18 + Vite
 - **Deploy**: Docker / docker-compose
 
@@ -10,12 +10,13 @@ Full stack task/todo manager.
 
 ```
 todo-app/
-├── backend/            FastAPI REST API
-│   ├── app/            main.py, models, schemas, routers
-│   └── tests/          pytest test suite
+├── backend/            Express REST API
+│   ├── src/            app.js, routes, models, config
+│   ├── tests/          Jest + Supertest test suite
+│   └── server.js       Entry point (DB connect + listen)
 ├── frontend/           React + Vite SPA
 │   └── src/            components, api client
-├── docker-compose.yml  Backend + frontend together
+├── docker-compose.yml  MongoDB + backend + frontend together
 └── README.md
 ```
 
@@ -23,20 +24,16 @@ todo-app/
 
 ### Backend (http://localhost:8000)
 
-Requires PostgreSQL on `localhost:5432` (user `postgres` / password `postgres`, database `todos`).
-Override with the `DATABASE_URL` env var, e.g.:
+Requires MongoDB on `localhost:27017` (database `todos`).
+Override with the `MONGODB_URI` env var, e.g.:
 
 ```bash
 cd backend
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-$env:DATABASE_URL = "postgresql+psycopg2://postgres:postgres@localhost:5432/todos"   # Windows
-export DATABASE_URL="postgresql+psycopg2://postgres:postgres@localhost:5432/todos"  # Linux/macOS
-uvicorn app.main:app --reload
+npm install
+$env:MONGODB_URI = "mongodb://localhost:27017/todos"   # Windows
+export MONGODB_URI="mongodb://localhost:27017/todos"   # Linux/macOS
+npm run dev
 ```
-
-API docs: http://localhost:8000/docs
 
 ### Frontend (http://localhost:5173)
 
@@ -52,9 +49,11 @@ The Vite dev server proxies `/api` to the backend on port 8000.
 
 ```bash
 cd backend
-pip install -r requirements.txt
-pytest
+npm install
+npm test
 ```
+
+Tests use `mongodb-memory-server`, so no local MongoDB is required.
 
 ## Run with Docker
 
@@ -64,7 +63,7 @@ docker compose up --build
 
 - Frontend: http://localhost:8080
 - Backend API: http://localhost:8000
-- PostgreSQL: `localhost:5432` (user `postgres` / password `postgres`, database `todos`, data in the `postgres-data` volume)
+- MongoDB: `localhost:27017` (database `todos`, data in the `mongo-data` volume)
 
 ## API endpoints
 

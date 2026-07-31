@@ -1,0 +1,26 @@
+{
+  "name": "todo-backend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Express + Mongoose REST API for the todo app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "jest --runInBand"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "mongoose": "^8.9.5"
+  },
+  "devDependencies": {
+    "jest": "^30.0.0",
+    "mongodb-memory-server": "^10.1.2",
+    "supertest": "^7.0.0"
+  },
+  "overrides": {
+    "brace-expansion": "^5.0.9"
+  }
+}
