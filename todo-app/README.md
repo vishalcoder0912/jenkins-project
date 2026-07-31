@@ -2,7 +2,7 @@
 
 Full stack task/todo manager.
 
-- **Backend**: FastAPI + SQLAlchemy + SQLite (PostgreSQL-compatible via `DATABASE_URL`)
+- **Backend**: FastAPI + SQLAlchemy + PostgreSQL (via `DATABASE_URL`)
 - **Frontend**: React 18 + Vite
 - **Deploy**: Docker / docker-compose
 
@@ -23,11 +23,16 @@ todo-app/
 
 ### Backend (http://localhost:8000)
 
+Requires PostgreSQL on `localhost:5432` (user `postgres` / password `postgres`, database `todos`).
+Override with the `DATABASE_URL` env var, e.g.:
+
 ```bash
 cd backend
 python -m venv .venv
-.venv\Scripts\activate        # Windows
+.venv\Scripts\activate
 pip install -r requirements.txt
+$env:DATABASE_URL = "postgresql+psycopg2://postgres:postgres@localhost:5432/todos"   # Windows
+export DATABASE_URL="postgresql+psycopg2://postgres:postgres@localhost:5432/todos"  # Linux/macOS
 uvicorn app.main:app --reload
 ```
 
@@ -59,6 +64,7 @@ docker compose up --build
 
 - Frontend: http://localhost:8080
 - Backend API: http://localhost:8000
+- PostgreSQL: `localhost:5432` (user `postgres` / password `postgres`, database `todos`, data in the `postgres-data` volume)
 
 ## API endpoints
 

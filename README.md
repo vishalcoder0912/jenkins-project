@@ -13,13 +13,14 @@ jenkins-project/
 
 Full-stack todo manager:
 
-- **Backend**: FastAPI + SQLAlchemy + SQLite (`todo-app/backend`, pytest tests)
+- **Backend**: FastAPI + SQLAlchemy + PostgreSQL (`todo-app/backend`, pytest tests)
 - **Frontend**: React 18 + Vite (`todo-app/frontend`, served via nginx)
 - **Deploy**: Docker / docker-compose, or run locally (see below)
 
 ### Run locally (dev)
 
-Backend (http://localhost:8000):
+Backend (http://localhost:8000) — requires PostgreSQL on `localhost:5432`
+(user `postgres` / password `postgres`, database `todos`; override with `DATABASE_URL`):
 
 ```bash
 cd todo-app/backend

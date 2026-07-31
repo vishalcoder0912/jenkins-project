@@ -1,0 +1,26 @@
+name: Bandit Scan
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  schedule:
+    - cron: '28 18 * * 0'
+
+jobs:
+  bandit:
+    permissions:
+      contents: read
+      security-events: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bandit Scan
+        uses: abirismyname/bandit-action@v1
+        with:
+          path: ./todo-app/backend
+          level: high
+          confidence: high
+          exit_code: 1
