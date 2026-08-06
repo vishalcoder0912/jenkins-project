@@ -1,10 +1,6 @@
 pipeline {
     agent any
 
-    tools {
-        nodejs 'Node18'
-    }
-
     options {
         timestamps()
         disableConcurrentBuilds()
@@ -153,7 +149,7 @@ pipeline {
         }
 
         always {
-            archiveArtifacts artifacts: 'todo-app/frontend/dist/**', fingerprint: true
+            archiveArtifacts artifacts: 'todo-app/frontend/dist/**', fingerprint: true, allowEmptyArchive: true
             deleteDir()
         }
     }
