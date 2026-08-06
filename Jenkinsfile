@@ -1,3 +1,7 @@
+def dockerDaemonUp() {
+    return bat(script: 'docker info >nul 2>&1', returnStatus: true) == 0
+}
+
 pipeline {
     agent any
 
@@ -16,10 +20,6 @@ pipeline {
         APP_DIR = "todo-app"
         DOCKER_BIN = "C:\\Program Files\\Docker\\Docker\\resources\\bin"
         PATH = "${DOCKER_BIN};${env.PATH}"
-    }
-
-    def dockerDaemonUp() {
-        return bat(script: 'docker info >nul 2>&1', returnStatus: true) == 0
     }
 
     stages {
