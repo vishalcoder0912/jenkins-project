@@ -14,6 +14,8 @@ pipeline {
         BACKEND_DIR = "todo-app\\backend"
         FRONTEND_DIR = "todo-app\\frontend"
         APP_DIR = "todo-app"
+        DOCKER_BIN = "C:\\Program Files\\Docker\\Docker\\resources\\bin"
+        PATH = "${DOCKER_BIN};${env.PATH}"
     }
 
     stages {
