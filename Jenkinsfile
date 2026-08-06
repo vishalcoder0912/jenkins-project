@@ -18,6 +18,10 @@ pipeline {
         PATH = "${DOCKER_BIN};${env.PATH}"
     }
 
+    def dockerDaemonUp() {
+        return bat(script: 'docker info >nul 2>&1', returnStatus: true) == 0
+    }
+
     stages {
 
         stage('Checkout') {
@@ -93,6 +97,7 @@ pipeline {
         }
 
         stage('Docker Build') {
+            when { expression { dockerDaemonUp() } }
             steps {
                 dir("${APP_DIR}") {
                     bat '''
@@ -103,6 +108,7 @@ pipeline {
         }
 
         stage('Docker Deploy') {
+            when { expression { dockerDaemonUp() } }
             steps {
                 dir("${APP_DIR}") {
                     bat '''
@@ -113,6 +119,7 @@ pipeline {
         }
 
         stage('Health Check') {
+            when { expression { dockerDaemonUp() } }
             steps {
                 powershell '''
                     $retries = 10
