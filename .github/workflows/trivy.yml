@@ -26,7 +26,7 @@ jobs:
         run: docker build -t todo-backend:${{ github.sha }} -f todo-app/backend/Dockerfile todo-app/backend
 
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: todo-backend:${{ github.sha }}
           format: 'sarif'
